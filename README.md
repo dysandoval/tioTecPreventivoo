@@ -6,7 +6,7 @@ Aplicación Android para que personas con distintos niveles de experiencia digit
 
 ## Estado de esta revisión
 
-El código fuente de la revisión 1.1 (versionCode 2) incorpora una ampliación de las tarjetas CISA y 12 nuevas pruebas JUnit para Spring Boot. El APK original y los reportes históricos se conservan como evidencia de la versión anterior; no contienen estas modificaciones. Consulta [Cierre de entrega](docs/Cierre-de-entrega.md) antes de entregar. La compilación completa de la revisión y la prueba en un teléfono físico siguen pendientes.
+El código fuente de la revisión 1.1 (versionCode 2) incorpora una ampliación de las tarjetas CISA y 12 nuevas pruebas JUnit para Spring Boot. El APK original y los reportes históricos se conservan como evidencia de la versión anterior; no contienen estas modificaciones. Para ubicar y modificar pantallas, botones o formularios, descarga la [Guía rápida de TíoTec](docs/Guia-Rapida-TioTecPreventivo.docx). Consulta [Cierre de entrega](docs/Cierre-de-entrega.md) antes de entregar. La compilación completa de la revisión y la prueba en un teléfono físico siguen pendientes.
 
 ## Funcionalidades
 
@@ -99,11 +99,11 @@ pwsh -File docs/verificar-servicios.ps1 -ClaveDemo 'DemoTiotec8'
 
 La tarea `verificarCoberturaLogica` mide las líneas ejecutables de los ViewModels, repositorios y reglas de rol y sesión con JaCoCo. Los reportes HTML y XML quedan en `app/build/reports/jacoco/coberturaLogica/`. Las pruebas unitarias usan dobles de los servicios REST y del DAO para controlar errores, reintentos y respuestas. La prueba de interfaz del flujo necesita ambos servicios y los túneles. La segunda usa Internet para CISA. El script HTTP usa las cuatro cuentas de demostración y se recomienda ejecutarlo contra bases H2 en memoria.
 
-Evidencia de la versión anterior: 20 pruebas unitarias Android y 2 instrumentadas aprobadas, 95,04 % de cobertura de líneas de lógica y 35 comprobaciones HTTP. Esta revisión agrega 12 pruebas JUnit de backend, pendientes de ejecutar con Maven, y 18 comprobaciones Java independientes efectivamente ejecutadas. [Verificación y evidencias](docs/Verificacion.md).
+Evidencia de la versión anterior: 20 pruebas unitarias Android y 2 instrumentadas aprobadas, 95,04 % de cobertura de líneas de lógica y 35 comprobaciones HTTP. En la revisión 1.1 se completaron 13 pruebas JUnit de backend (incluidos los 12 casos nuevos), 35 comprobaciones HTTP y 18 comprobaciones Java independientes. [Evidencia de backend actualizada](entrega/evidencia/revision-final/validacion-backend-20261217/README.md). [Verificación y evidencias](docs/Verificacion.md).
 
 ## Firma e instalación
 
-El [APK original firmado](entrega/TioTecPreventivo-Equipo8-APK-original.apk) corresponde al código anterior a esta revisión. Para producir el APK de evaluación actualizado, sigue los comandos siguientes. La configuración está en [app/build.gradle.kts](app/build.gradle.kts). La llave académica se conserva en un ZIP privado separado; extrae ese ZIP en la raíz del proyecto para crear `entrega/firma-privada/`. No publiques ni entregues la llave o contraseña por un medio público. Si el profesor exige inspeccionarla, muestra la configuración y la ubicación de forma privada.
+El APK original firmado (no incluido en Git) corresponde al código anterior a esta revisión. Para producir el APK de evaluación actualizado, sigue los comandos siguientes. La configuración está en [app/build.gradle.kts](app/build.gradle.kts). La llave académica se conserva en un ZIP privado separado; extrae ese ZIP en la raíz del proyecto para crear `entrega/firma-privada/`. No publiques ni entregues la llave o contraseña por un medio público. Si el profesor exige inspeccionarla, muestra la configuración y la ubicación de forma privada.
 
 Para automatizar la firma desde PowerShell, ejecuta `powershell -ExecutionPolicy Bypass -File docs/generar-apk.ps1` desde la raíz (requiere la llave privada y el SDK). De forma alternativa, usa los comandos manuales de abajo.
 
@@ -130,3 +130,7 @@ adb install -r entrega/TioTecPreventivo-Equipo8.apk
 - Dylan Sandoval figura como `dysandoval`. Implementó CRUD de dispositivos, evaluaciones validadas y la consulta CISA. [Dispositivos](https://github.com/dysandoval/TioTecPreventivo/commit/45f64b5), [evaluaciones](https://github.com/dysandoval/TioTecPreventivo/commit/22980f0), [CISA](https://github.com/dysandoval/TioTecPreventivo/commit/8de76f8).
 - [Repositorio y actividad del proyecto](https://github.com/dysandoval/TioTecPreventivo). Planificación y seguimiento: [Tablero TioTecAPP](https://trello.com/b/4SN8mhkh/tiotecapp).
 - Ejemplos de tareas cerradas en GitHub. [Integración de evaluaciones](https://github.com/dysandoval/TioTecPreventivo/issues/15), [prueba del flujo completo](https://github.com/dysandoval/TioTecPreventivo/issues/8) y [configuración de la firma](https://github.com/dysandoval/TioTecPreventivo/issues/5).
+
+## Estado de la revisión 1.1 publicada
+
+El código fuente actualizado está integrado en las carpetas `app/` y `backend/`. La copia comprimida [revisión 1.1](TioTecPreventivo-Equipo8-Revision-1.1.zip) conserva el estado previo a la integración. Consulta las [comprobaciones Java reejecutadas](entrega/evidencia/revision-final/Verificacion-logica-Java.txt) y el [estado de pruebas](Estado-pruebas-1.1.md). Los informes históricos de Android no se atribuyen a esta revisión. Las nuevas pruebas de backend se encuentran en la carpeta indicada.
